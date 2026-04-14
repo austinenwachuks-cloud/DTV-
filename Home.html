@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>DTV+ | Next-Gen Digital Ecosystem</title>
+    <link rel="stylesheet" href="Home.css">
+</head>
+<body>
+
+<div class="dtv-bg">
+    <div class="bg-aurora"></div>
+    <canvas id="dtvCanvas"></canvas>
+    <div class="light-trails"></div>
+</div>
+
+<div class="dtv-container">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <span>✦ DTV+ ✦</span>
+        </div>
+        <div class="nav-links">
+            <a id="navHome">Home</a>
+            <a id="navDashboard" href="show.html">Shows</a>
+            <a id="navFeatures">Features</a>
+            <a id="navSupport" href="contact.html">Contact</a>
+            <button class="nav-btn" id="navSignInBtn">Sign In</button>
+            <button class="nav-btn" id="navSignUpBtn">Get Started</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Welcome to DTV+</h1>
+        <p>The next-generation digital ecosystem for creators, innovators, and visionaries.</p>
+    </div>
+
+    <!-- WIDE TEXT BAR (Command Center) -->
+    <div class="search-section">
+        <input type="text" id="commandInput" class="wide-input" placeholder="⌘ Search DTV+ ecosystem, ask a question, or type a command... (e.g., 'features', 'stats', 'help')">
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">🚀</div>
+            <div class="stat-number" id="activeUsers">1.2M+</div>
+            <div class="stat-label">Active Users</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">⚡</div>
+            <div class="stat-number" id="transactions">99.9%</div>
+            <div class="stat-label">Uptime Guarantee</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🌍</div>
+            <div class="stat-number" id="countries">150+</div>
+            <div class="stat-label">Countries</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">💎</div>
+            <div class="stat-number" id="projects">10K+</div>
+            <div class="stat-label">Enterprise Clients</div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <h2 class="features-title">Powerful Features</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🔐</div>
+            <h3>Quantum Security</h3>
+            <p>End-to-end encryption with multi-layer authentication and zero-trust architecture.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Lightning Speed</h3>
+            <p>Edge-optimized infrastructure delivering sub-50ms response times globally.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🎨</div>
+            <h3>Immersive UI</h3>
+            <p>Real-time animated interfaces with adaptive glassmorphic design principles.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Advanced Analytics</h3>
+            <p>AI-powered insights and predictive modeling for data-driven decisions.</p>
+        </div>
+    </div>
+
+    <!-- ANIMATED BUTTONS GROUP -->
+    <div class="btn-group">
+        <button class="dtv-btn btn-primary" id="exploreBtn">⟡ EXPLORE PLATFORM →</button>
+        <button class="dtv-btn btn-secondary" id="learnMoreBtn">📖 LEARN MORE</button>
+        <button class="dtv-btn btn-secondary" id="contactBtn">💬 CONTACT SALES</button>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+        <h2>Ready to transform your digital experience?</h2>
+        <div class="btn-group">
+            <button class="dtv-btn btn-primary" id="getStartedBtn">✨ GET STARTED FREE</button>
+            <button class="dtv-btn btn-secondary" id="watchDemoBtn">▶ WATCH DEMO</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 DTV+ — Next Generation Digital Ecosystem. All rights reserved.</p>
+        <p style="margin-top: 0.5rem;">Security • Innovation • Excellence</p>
+    </footer>
+</div>
+
+<div id="statusToast" class="status-toast">✨ Welcome to DTV+</div>
+
+<script src="Home.js"></script>
+</body>
+</html>

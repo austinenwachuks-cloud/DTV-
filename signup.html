@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>DTV+ | Create Account</title>
+    <link rel="stylesheet" href="signup.css">
+</head>
+<body>
+
+<div class="dtv-bg">
+    <div class="bg-aurora"></div>
+    <canvas id="dtvCanvas"></canvas>
+    <div class="light-trails"></div>
+</div>
+
+<main class="dtv-card">
+    <div class="dtv-header">
+        <div class="logo-badge">
+            <span>✦ DTV+ ✦</span>
+        </div>
+        <h1>Create Account</h1>
+        <p>Join the future of digital experience</p>
+    </div>
+
+    <!-- WIDE TEXT INPUTS - SIGN UP FIELDS -->
+    <div class="name-row">
+        <div class="input-group">
+            <label class="input-label">FIRST NAME</label>
+            <input type="text" id="firstName" class="wide-input" placeholder="John" autocomplete="given-name">
+        </div>
+        <div class="input-group">
+            <label class="input-label">LAST NAME</label>
+            <input type="text" id="lastName" class="wide-input" placeholder="Doe" autocomplete="family-name">
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label class="input-label">EMAIL ADDRESS</label>
+        <input type="email" id="signupEmail" class="wide-input" placeholder="hello@dtvplus.com" autocomplete="email">
+    </div>
+
+    <div class="input-group">
+        <label class="input-label">PASSWORD</label>
+        <input type="password" id="signupPassword" class="wide-input" placeholder="Create a strong password" autocomplete="new-password">
+    </div>
+
+    <div class="input-group">
+        <label class="input-label">CONFIRM PASSWORD</label>
+        <input type="password" id="confirmPassword" class="wide-input" placeholder="Confirm your password" autocomplete="off">
+    </div>
+
+    <!-- ANIMATED BUTTONS SECTION -->
+    <div class="action-buttons">
+        <button class="dtv-btn btn-primary" id="signupBtnDTV">⟡ CREATE ACCOUNT → ⟡</button>
+        <button class="dtv-btn btn-secondary" id="resetBtnDTV">⟳ RESET FIELDS</button>
+        <button class="dtv-btn btn-secondary" id="demoAccountBtn">✨ DEMO ACCOUNT</button>
+    </div>
+
+    <div class="form-extras">
+        <a id="signinRedirect" href="index.html">🔐 Already have an account? Sign in</a>
+        <a id="termsLink">📜 Terms of Service</a>
+    </div>
+
+    <div class="terms-text">
+        By signing up, you agree to DTV+ <a href="#" id="privacyLink">Privacy Policy</a> and <a href="#" id="tosLink">Terms of Use</a>.
+    </div>
+
+    <div id="dtvStatusMsg" class="status-area">
+        ⚡ DTV+ Nexus • Join our ecosystem
+    </div>
+</main>
+
+<script src="signup.js"></script>
+</body>
+</html>

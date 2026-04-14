@@ -1,0 +1,489 @@
+        /* ========= RESET & GLOBAL ========= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', 'Poppins', 'Helvetica Neue', sans-serif;
+            min-height: 100vh;
+            background: #05070f;
+            overflow-x: hidden;
+            position: relative;
+            color: #eef5ff;
+        }
+
+        /* ========= 1. COMPLEX ANIMATED BACKGROUND ========= */
+        .dtv-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        /* Deep space morphing gradient */
+        .bg-aurora {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: radial-gradient(ellipse at 30% 45%, #0a0f2a, #020617, #000000);
+            animation: cosmicDrift 22s ease infinite alternate;
+            z-index: 1;
+        }
+
+        @keyframes cosmicDrift {
+            0% {
+                background: radial-gradient(ellipse at 30% 45%, #0a0f2a, #020617, #000000);
+                transform: scale(1) rotate(0deg);
+            }
+            40% {
+                background: radial-gradient(ellipse at 65% 70%, #111c3d, #03061a, #00010a);
+            }
+            100% {
+                background: radial-gradient(ellipse at 80% 30%, #0e1a3a, #01041c, #000000);
+                transform: scale(1.08) rotate(1deg);
+            }
+        }
+
+        /* Particle network canvas */
+        #dtvCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Animated floating light streaks */
+        .light-trails {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(110deg, rgba(0, 255, 255, 0.02) 0px, rgba(0, 255, 255, 0.02) 1px, transparent 1px, transparent 12px);
+            z-index: 2;
+            pointer-events: none;
+            animation: subtleShift 30s linear infinite;
+        }
+
+        @keyframes subtleShift {
+            0% { background-position: 0 0; }
+            100% { background-position: 200px 200px; }
+        }
+
+        /* ========= 2. MAIN CONTENT (Glassmorphic Layout) ========= */
+        .dtv-container {
+            position: relative;
+            z-index: 30;
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(8, 12, 28, 0.55);
+            backdrop-filter: blur(16px);
+            border-radius: 3rem;
+            border: 1px solid rgba(0, 230, 200, 0.3);
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .logo span {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00e6c8, #00a3ff, #6c63ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #c2e0ff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #00e6c8;
+            text-shadow: 0 0 8px rgba(0, 230, 200, 0.5);
+        }
+
+        .nav-btn {
+            background: rgba(0, 230, 200, 0.15);
+            border: 1px solid rgba(0, 230, 200, 0.4);
+            padding: 0.6rem 1.5rem;
+            border-radius: 2rem;
+            color: #00e6c8;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: rgba(0, 230, 200, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff, #b0f0ff, #00e6c8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.8rem;
+        }
+
+        .page-header p {
+            color: #9bb5e6;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Two Column Layout */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Contact Info Cards */
+        .info-section {
+            background: rgba(8, 12, 28, 0.5);
+            backdrop-filter: blur(12px);
+            border-radius: 1.8rem;
+            padding: 1.8rem;
+            border: 1px solid rgba(0, 230, 200, 0.2);
+        }
+
+        .info-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: #00e6c8;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(0, 230, 200, 0.1);
+            transition: all 0.2s;
+        }
+
+        .info-card:hover {
+            transform: translateX(5px);
+            border-bottom-color: rgba(0, 230, 200, 0.4);
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(0, 230, 200, 0.1);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .info-content h4 {
+            font-size: 0.85rem;
+            color: #7ad0ff;
+            margin-bottom: 0.2rem;
+        }
+
+        .info-content p {
+            color: #c2e0ff;
+            font-size: 0.95rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            background: rgba(0, 230, 200, 0.1);
+            border: 1px solid rgba(0, 230, 200, 0.3);
+            padding: 0.7rem 1.2rem;
+            border-radius: 2rem;
+            color: #00e6c8;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .social-btn:hover {
+            background: rgba(0, 230, 200, 0.25);
+            transform: translateY(-2px);
+        }
+
+        /* ========= 3. WIDE TEXT BARS (Contact Form) ========= */
+        .form-section {
+            background: rgba(8, 12, 28, 0.5);
+            backdrop-filter: blur(12px);
+            border-radius: 1.8rem;
+            padding: 1.8rem;
+            border: 1px solid rgba(0, 230, 200, 0.2);
+        }
+
+        .form-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: #00e6c8;
+        }
+
+        .input-group {
+            margin-bottom: 1.4rem;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            color: #7ad0ff;
+            margin-bottom: 0.5rem;
+        }
+
+        .wide-input {
+            width: 100%;
+            background: rgba(2, 5, 18, 0.75);
+            border: 1.8px solid rgba(0, 200, 200, 0.35);
+            border-radius: 1.5rem;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            font-family: 'Inter', monospace;
+            color: #f0fcff;
+            outline: none;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+            backdrop-filter: blur(6px);
+        }
+
+        .wide-input:focus {
+            border-color: #00e6c8;
+            box-shadow: 0 0 22px rgba(0, 230, 200, 0.5), 0 0 8px rgba(0, 230, 200, 0.4);
+            background: rgba(4, 10, 24, 0.9);
+            transform: scale(1.01);
+        }
+
+        textarea.wide-input {
+            resize: vertical;
+            min-height: 120px;
+            font-family: inherit;
+        }
+
+        /* Name Row */
+        .name-row {
+            display: flex;
+            gap: 1rem;
+        }
+        .name-row .input-group {
+            flex: 1;
+        }
+
+        /* ========= 4. ANIMATED BUTTONS ========= */
+        .dtv-btn {
+            position: relative;
+            background: rgba(12, 18, 35, 0.8);
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 3rem;
+            color: #eafdff;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            transition: all 0.25s ease-out;
+            letter-spacing: 0.5px;
+            font-family: inherit;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(0, 230, 200, 0.4);
+            width: 100%;
+        }
+
+        .dtv-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 230, 200, 0.35), transparent);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .dtv-btn:hover::before {
+            left: 100%;
+        }
+
+        .dtv-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 14px 28px rgba(0, 230, 200, 0.35);
+            border-color: rgba(0, 230, 200, 0.9);
+            color: white;
+        }
+
+        .dtv-btn:active {
+            transform: translateY(2px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(105deg, #0a1a3a, #061030);
+            border-left: 3px solid #00e6c8;
+            animation: dtvPulse 2.2s infinite ease-out;
+        }
+
+        @keyframes dtvPulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 230, 200, 0.3); }
+            70% { box-shadow: 0 0 0 12px rgba(0, 230, 200, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 230, 200, 0); }
+        }
+
+        .btn-secondary {
+            background: rgba(20, 25, 50, 0.75);
+            border-color: rgba(100, 150, 255, 0.5);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .button-group .dtv-btn {
+            flex: 1;
+        }
+
+        /* Map Section */
+        .map-section {
+            background: rgba(8, 12, 28, 0.5);
+            backdrop-filter: blur(12px);
+            border-radius: 1.8rem;
+            padding: 1.8rem;
+            border: 1px solid rgba(0, 230, 200, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        .map-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #00e6c8;
+        }
+
+        .map-placeholder {
+            background: rgba(2, 5, 18, 0.6);
+            border-radius: 1.2rem;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed rgba(0, 230, 200, 0.3);
+            color: #6a7c9e;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            text-align: center;
+            border-top: 1px solid rgba(0, 230, 200, 0.2);
+            color: #6a7c9e;
+            font-size: 0.8rem;
+        }
+
+        /* Status Toast */
+        .status-toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 0.8rem 1.5rem;
+            border-radius: 2rem;
+            border-left: 3px solid #00e6c8;
+            color: #c2e0ff;
+            font-size: 0.85rem;
+            z-index: 100;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .status-toast.show {
+            transform: translateX(0);
+        }
+
+        .ripple-effect {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(0, 255, 210, 0.5);
+            transform: scale(0);
+            animation: rippleAnim 0.7s linear;
+            pointer-events: none;
+        }
+
+        @keyframes rippleAnim {
+            to { transform: scale(8); opacity: 0; }
+        }
+
+        @media (max-width: 900px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .dtv-container { padding: 1rem; }
+            .page-header h1 { font-size: 2rem; }
+            .navbar { flex-direction: column; }
+            .nav-links { justify-content: center; }
+            .name-row { flex-direction: column; gap: 0; }
+            .button-group { flex-direction: column; }
+        }

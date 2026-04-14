@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>DTV+ | Secure Sign In</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<div class="dtv-bg">
+    <div class="bg-aurora"></div>
+    <canvas id="dtvCanvas"></canvas>
+    <div class="light-trails"></div>
+</div>
+
+<main class="dtv-card">
+    <div class="dtv-header">
+        <div class="logo-badge">
+            <span>✦ DTV+ ✦</span>
+        </div>
+        <h1>Welcome Back</h1>
+        <p>Secure access to your digital ecosystem</p>
+    </div>
+
+    <!-- WIDE TEXT INPUTS -->
+    <div class="input-group">
+        <label class="input-label">EMAIL / USER ID</label>
+        <input type="email" id="dtvEmail" class="wide-input" placeholder="hello@dtvplus.com or agent.id" autocomplete="email">
+    </div>
+
+    <div class="input-group">
+        <label class="input-label">PASSWORD</label>
+        <input type="password" id="dtvPassword" class="wide-input" placeholder="••••••••" autocomplete="current-password">
+    </div>
+
+    <!-- ANIMATED BUTTONS SECTION -->
+    <div class="action-buttons">
+        <a href="Home.html"><button class="dtv-btn btn-primary" id="signinBtnDTV">⟡ SIGN IN → ⟡</button></a>
+        <button class="dtv-btn btn-secondary" id="resetBtnDTV">⟳ RESET FIELDS</button>
+        <button class="dtv-btn btn-secondary" id="guestBtnDTV">✨ DEMO ACCESS</button>
+    </div>
+
+    <div class="form-extras">
+        <a id="forgotPasswordLink" href="precovery.html">🔒 Forgot password?</a>
+        <a id="createAccountLink" href="signup.html">🆕 Create DTV+ account</a>
+    </div>
+
+    <div id="dtvStatusMsg" class="status-area">
+        ⚡ DTV+ Nexus • Awaiting authentication
+    </div>
+</main>
+
+<script src="index.js"></script>
+</body>
+</html>

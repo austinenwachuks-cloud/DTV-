@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>DTV+ | Cinema & TV Shows - Live Streaming Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', 'Poppins', 'Helvetica Neue', sans-serif;
+            background: #05070f;
+            overflow-x: hidden;
+            color: #eef5ff;
+        }
+
+        /* Animated Background */
+        .dtv-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-aurora {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: radial-gradient(ellipse at 30% 45%, #0a0f2a, #020617, #000000);
+            animation: cosmicDrift 22s ease infinite alternate;
+            z-index: 1;
+        }
+
+        @keyframes cosmicDrift {
+            0% { background: radial-gradient(ellipse at 30% 45%, #0a0f2a, #020617, #000000); transform: scale(1) rotate(0deg); }
+            100% { background: radial-gradient(ellipse at 80% 30%, #0e1a3a, #01041c, #000000); transform: scale(1.08) rotate(1deg); }
+        }
+
+        #dtvCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .light-trails {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(110deg, rgba(0, 255, 255, 0.02) 0px, rgba(0, 255, 255, 0.02) 1px, transparent 1px, transparent 12px);
+            z-index: 2;
+            pointer-events: none;
+            animation: subtleShift 30s linear infinite;
+        }
+
+        @keyframes subtleShift {
+            0% { background-position: 0 0; }
+            100% { background-position: 200px 200px; }
+        }
+
+        /* Main Container */
+        .dtv-container {
+            position: relative;
+            z-index: 30;
+            max-width: 1600px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(8, 12, 28, 0.55);
+            backdrop-filter: blur(16px);
+            border-radius: 3rem;
+            border: 1px solid rgba(0, 230, 200, 0.3);
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo span {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00e6c8, #00a3ff, #6c63ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a, .nav-btn {
+            color: #c2e0ff;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: none;
+            border: none;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover, .nav-btn:hover { color: #00e6c8; }
+
+        .nav-btn {
+            background: rgba(0, 230, 200, 0.15);
+            border: 1px solid rgba(0, 230, 200, 0.4);
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+        }
+
+        /* Search Bar */
+        .search-section {
+            margin-bottom: 2rem;
+        }
+        .wide-input {
+            width: 100%;
+            background: rgba(2, 5, 18, 0.75);
+            border: 1.8px solid rgba(0, 200, 200, 0.35);
+            border-radius: 3rem;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            color: #f0fcff;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .wide-input:focus {
+            border-color: #00e6c8;
+            box-shadow: 0 0 20px rgba(0, 230, 200, 0.4);
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 1.8rem;
+            margin: 2rem 0 1.5rem;
+            background: linear-gradient(135deg, #fff, #00e6c8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* Live Cinema Banner */
+        .live-banner {
+            background: linear-gradient(135deg, rgba(0, 230, 200, 0.15), rgba(0, 100, 255, 0.1));
+            border-radius: 1.5rem;
+            padding: 2rem;
+            border: 1px solid rgba(0, 230, 200, 0.4);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .live-badge {
+            display: inline-block;
+            background: #ff4444;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .live-title { font-size: 2rem; margin-bottom: 0.5rem; }
+        .live-description { color: #9bb5e6; margin-bottom: 1.5rem; }
+
+        /* Content Grids */
+        .movie-grid, .channel-grid, .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .movie-card, .channel-card, .post-card {
+            background: rgba(8, 12, 28, 0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 1.2rem;
+            overflow: hidden;
+            border: 1px solid rgba(0, 230, 200, 0.2);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .movie-card:hover, .channel-card:hover, .post-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 230, 200, 0.5);
+            box-shadow: 0 15px 35px rgba(0, 230, 200, 0.15);
+        }
+
+        .movie-poster {
+            height: 160px;
+            background: linear-gradient(135deg, #1a1a3a, #0a0a1a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .movie-info, .channel-info, .post-info { padding: 1rem; }
+        .movie-title, .channel-name, .post-user { font-weight: 700; margin-bottom: 0.3rem; }
+        .movie-meta, .channel-stats, .post-stats { font-size: 0.75rem; color: #7ad0ff; display: flex; gap: 1rem; margin-top: 0.5rem; }
+
+        /* Post Actions */
+        .post-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.8rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid rgba(0, 230, 200, 0.2);
+        }
+
+        .post-action-btn {
+            background: none;
+            border: none;
+            color: #9bb5e6;
+            cursor: pointer;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: all 0.2s;
+        }
+
+        .post-action-btn:hover { color: #00e6c8; transform: scale(1.05); }
+
+        /* Upload Form */
+        .upload-section {
+            background: rgba(8, 12, 28, 0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0, 230, 200, 0.3);
+        }
+
+        .upload-title { font-size: 1.3rem; margin-bottom: 1rem; color: #00e6c8; }
+
+        .dtv-btn {
+            background: linear-gradient(105deg, #0a1a3a, #061030);
+            border: 1px solid rgba(0, 230, 200, 0.4);
+            padding: 0.8rem 1.5rem;
+            border-radius: 2rem;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .dtv-btn:hover { transform: translateY(-2px); border-color: #00e6c8; box-shadow: 0 5px 15px rgba(0, 230, 200, 0.3); }
+
+        /* Channel View Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: rgba(8, 12, 28, 0.95);
+            backdrop-filter: blur(16px);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            max-width: 700px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 230, 200, 0.4);
+        }
+
+        .modal-content h3 { margin-bottom: 1rem; color: #00e6c8; }
+        .close-modal {
+            float: right;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #9bb5e6;
+        }
+        .channel-video-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .channel-video-item {
+            background: rgba(0,0,0,0.3);
+            border-radius: 1rem;
+            padding: 1rem;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 0.8rem 1.5rem;
+            border-radius: 2rem;
+            border-left: 3px solid #00e6c8;
+            z-index: 100;
+            transform: translateX(400px);
+            transition: transform 0.3s;
+        }
+
+        .toast.show { transform: translateX(0); }
+
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; }
+            .section-title { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="dtv-bg">
+    <div class="bg-aurora"></div>
+    <canvas id="dtvCanvas"></canvas>
+    <div class="light-trails"></div>
+</div>
+
+<div class="dtv-container">
+    <nav class="navbar">
+        <div class="logo"><span id="logoHome">✦ DTV+ CINEMA ✦</span></div>
+        <div class="nav-links">
+            <a id="navHome">Home</a>
+            <a id="navMovies">Movies</a>
+            <a id="navTV">TV Shows</a>
+            <a id="navChannels">Channels</a>
+            <button class="nav-btn" id="authBtn">Sign In</button>
+        </div>
+    </nav>
+
+    <!-- Search Bar -->
+    <div class="search-section">
+        <input type="text" id="searchInput" class="wide-input" placeholder="🔍 Search movies, TV shows, channels, or videos...">
+    </div>
+
+    <!-- Live Cinema Banner -->
+    <div class="live-banner" id="liveBanner">
+        <div class="live-badge">🔴 LIVE NOW</div>
+        <div class="live-title">🎬 DTV+ Cinema Premiere: "Cyber Frontier"</div>
+        <div class="live-description">Watch the latest sci-fi blockbuster exclusively on DTV+. Join 50K+ viewers live!</div>
+        <button class="dtv-btn" id="watchLiveBtn">▶ WATCH LIVE ($4.99)</button>
+    </div>
+
+    <!-- Latest Movies (Payment Required) -->
+    <div class="section-title" id="moviesSection">
+        <span>🔥 Latest Movie Releases</span>
+        <span style="font-size: 0.8rem;">💎 Premium Content • Pay per view</span>
+    </div>
+    <div class="movie-grid" id="movieGrid"></div>
+
+    <!-- TV Shows Section -->
+    <div class="section-title" id="tvSection">📺 Trending TV Shows</div>
+    <div class="movie-grid" id="tvGrid"></div>
+
+    <!-- User Channels Section -->
+    <div class="section-title" id="channelsSection">🎥 Creator Channels</div>
+    <div class="channel-grid" id="channelGrid"></div>
+
+    <!-- Upload Video Section (For logged-in users) -->
+    <div class="upload-section" id="uploadSection" style="display: none;">
+        <div class="upload-title">📤 Upload to Your Channel</div>
+        <input type="text" id="videoTitle" class="wide-input" placeholder="Video Title" style="margin-bottom: 0.8rem;">
+        <input type="text" id="videoDesc" class="wide-input" placeholder="Short Description" style="margin-bottom: 0.8rem;">
+        <input type="text" id="videoUrl" class="wide-input" placeholder="Video URL (YouTube URL or embed link)" style="margin-bottom: 0.8rem;">
+        <button class="dtv-btn" id="uploadBtn">+ Post Video</button>
+    </div>
+
+    <!-- Community Posts Feed -->
+    <div class="section-title">📱 Community Posts</div>
+    <div class="posts-grid" id="postsGrid"></div>
+
+    <footer style="text-align: center; padding: 2rem; color: #6a7c9e; border-top: 1px solid rgba(0,230,200,0.2); margin-top: 2rem;">
+        <p>© 2026 DTV+ — Watch, Create, Share. All rights reserved.</p>
+    </footer>
+</div>
+
+<!-- Payment Modal -->
+<div id="paymentModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" id="closeModal">&times;</span>
+        <h3>💎 Unlock Premium Content</h3>
+        <p id="paymentMovieName" style="margin-bottom: 1rem;">Movie: </p>
+        <p>🎬 Price: $4.99 USD</p>
+        <div style="margin: 1.5rem 0;">
+            <input type="text" class="wide-input" placeholder="Card Number" style="margin-bottom: 0.5rem;">
+            <div style="display: flex; gap: 0.5rem;">
+                <input type="text" class="wide-input" placeholder="MM/YY" style="width: 50%;">
+                <input type="text" class="wide-input" placeholder="CVC" style="width: 50%;">
+            </div>
+        </div>
+        <button class="dtv-btn" id="confirmPaymentBtn" style="width: 100%;">✅ Confirm Payment</button>
+        <p style="font-size: 0.7rem; margin-top: 1rem; color: #7ad0ff;">🔒 Secure payment • Watch instantly</p>
+    </div>
+</div>
+
+<!-- Channel View Modal -->
+<div id="channelModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" id="closeChannelModal">&times;</span>
+        <h3 id="channelModalTitle">Channel Name</h3>
+        <div id="channelVideosList" class="channel-video-list"></div>
+    </div>
+</div>
+
+<div id="toast" class="toast">✨ Welcome to DTV+</div>
+
+<script>
+    // Animated Background
+    const canvas = document.getElementById('dtvCanvas');
+    let ctx = canvas.getContext('2d');
+    let w, h, particles = [];
+    let mouseX = null, mouseY = null;
+
+    function resizeCanvas() {
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w;
+        canvas.height = h;
+        initParticles();
+    }
+
+    class Particle {
+        constructor(x, y, rad, vx, vy, hue) {
+            this.x = x; this.y = y; this.rad = rad; this.vx = vx; this.vy = vy; this.hue = hue;
+        }
+        draw() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.rad, 0, Math.PI * 2);
+            ctx.fillStyle = `hsla(${this.hue}, 80%, 65%, 0.5)`;
+            ctx.fill();
+        }
+        update() {
+            this.x += this.vx; this.y += this.vy;
+            if (this.x - this.rad < 0) { this.x = this.rad; this.vx = -this.vx; }
+            if (this.x + this.rad > w) { this.x = w - this.rad; this.vx = -this.vx; }
+            if (this.y - this.rad < 0) { this.y = this.rad; this.vy = -this.vy; }
+            if (this.y + this.rad > h) { this.y = h - this.rad; this.vy = -this.vy; }
+            this.hue = (this.hue + 0.5) % 360;
+        }
+    }
+
+    function initParticles() {
+        particles = [];
+        for (let i = 0; i < 120; i++) {
+            particles.push(new Particle(Math.random() * w, Math.random() * h, 2 + Math.random() * 3, (Math.random() - 0.5) * 0.6, (Math.random() - 0.5) * 0.6, 160 + Math.random() * 100));
+        }
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, w, h);
+        for (let p of particles) { p.update(); p.draw(); }
+        requestAnimationFrame(animate);
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    animate();
+
+    // ======================= DATA MODELS =======================
+    let currentUser = null;
+    let loggedIn = false;
+
+    // Channels data
+    let channels = [
+        { id: 1, name: "MovieMaster Channel", owner: "MovieMaster", subscribers: 1240, videos: [] },
+        { id: 2, name: "TVAddict Hub", owner: "TVAddict", subscribers: 890, videos: [] },
+        { id: 3, name: "CinemaCentral", owner: "FilmCritic", subscribers: 3400, videos: [] }
+    ];
+
+    // Posts (videos from users)
+    let posts = [
+        { id: 1, userId: 1, userName: "MovieMaster", channelName: "MovieMaster Channel", title: "My reaction to Cyber Frontier!", description: "Check out my thoughts on the new movie", videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ", likes: 45, shares: 12, comments: 8 },
+        { id: 2, userId: 2, userName: "TVAddict", channelName: "TVAddict Hub", title: "Top 10 TV Shows of 2026", description: "Must watch series", videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ", likes: 128, shares: 34, comments: 22 },
+        { id: 3, userId: 3, userName: "FilmCritic", channelName: "CinemaCentral", title: "Cyber Frontier Review - Worth the Hype?", description: "Honest review", videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ", likes: 89, shares: 23, comments: 15 }
+    ];
+
+    // Movies (premium)
+    let movies = [
+        { id: 1, title: "Cyber Frontier", type: "movie", price: 4.99, poster: "🎬", year: 2026, description: "Sci-fi thriller" },
+        { id: 2, title: "Neon Dreams", type: "movie", price: 4.99, poster: "🌃", year: 2026, description: "Cyberpunk drama" },
+        { id: 3, title: "The Last Guardian", type: "movie", price: 4.99, poster: "🛡️", year: 2025, description: "Fantasy epic" }
+    ];
+
+    let tvShows = [
+        { id: 4, title: "Digital Empire", type: "tv", season: "S3", poster: "📺", rating: "9.2", price: 2.99 },
+        { id: 5, title: "Space Odyssey", type: "tv", season: "S2", poster: "🚀", rating: "8.9", price: 2.99 },
+        { id: 6, title: "Crime Files", type: "tv", season: "S5", poster: "🔍", rating: "9.0", price: 2.99 }
+    ];
+
+    // Helper functions
+    function showToast(msg, isError = false) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.style.borderLeftColor = isError ? '#ff4444' : '#00e6c8';
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // Update channel videos from posts
+    function updateChannelVideos() {
+        channels.forEach(channel => {
+            channel.videos = posts.filter(p => p.channelName === channel.name);
+        });
+    }
+    updateChannelVideos();
+
+    // Render functions with search filter
+    let currentSearchTerm = '';
+
+    function renderMovies(filter = '') {
+        const grid = document.getElementById('movieGrid');
+        let filtered = movies.filter(m => m.title.toLowerCase().includes(filter.toLowerCase()));
+        grid.innerHTML = filtered.map(m => `
+            <div class="movie-card" data-type="movie" data-title="${m.title}" data-price="${m.price}">
+                <div class="movie-poster">${m.poster}</div>
+                <div class="movie-info">
+                    <div class="movie-title">${m.title}</div>
+                    <div class="movie-meta">🎬 ${m.year} • ⭐ Premium</div>
+                    <div class="movie-meta">💰 $${m.price} to watch</div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderTVShows(filter = '') {
+        const grid = document.getElementById('tvGrid');
+        let filtered = tvShows.filter(s => s.title.toLowerCase().includes(filter.toLowerCase()));
+        grid.innerHTML = filtered.map(s => `
+            <div class="movie-card" data-type="tv" data-title="${s.title}" data-price="${s.price}">
+                <div class="movie-poster">${s.poster}</div>
+                <div class="movie-info">
+                    <div class="movie-title">${s.title}</div>
+                    <div class="movie-meta">📺 ${s.season} • ⭐ ${s.rating}</div>
+                    <div class="movie-meta">💰 $${s.price}/episode</div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderChannels(filter = '') {
+        const grid = document.getElementById('channelGrid');
+        let filtered = channels.filter(c => c.name.toLowerCase().includes(filter.toLowerCase()) || c.owner.toLowerCase().includes(filter.toLowerCase()));
+        grid.innerHTML = filtered.map(c => `
+            <div class="channel-card" data-channel-id="${c.id}" data-channel-name="${c.name}">
+                <div class="movie-poster">🎥</div>
+                <div class="channel-info">
+                    <div class="channel-name">${c.name}</div>
+                    <div class="channel-stats">👑 Owner: ${c.owner} • 📹 ${c.videos.length} videos</div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderPosts(filter = '') {
+        const grid = document.getElementById('postsGrid');
+        let filtered = posts.filter(p => p.title.toLowerCase().includes(filter.toLowerCase()) || p.userName.toLowerCase().includes(filter.toLowerCase()) || p.channelName.toLowerCase().includes(filter.toLowerCase()));
+        grid.innerHTML = filtered.map(p => `
+            <div class="post-card" data-post-id="${p.id}">
+                <div class="movie-poster">🎬</div>
+                <div class="post-info">
+                    <div class="post-user">👤 ${p.userName} • 📺 ${p.channelName}</div>
+                    <div class="movie-title" style="font-size: 1rem;">${p.title}</div>
+                    <div style="font-size: 0.8rem; color:#9bb5e6; margin-bottom: 0.5rem;">${p.description}</div>
+                    <div style="margin: 0.5rem 0;">
+                        <iframe width="100%" height="180" src="${p.videoUrl}" frameborder="0" allowfullscreen style="border-radius: 0.5rem;"></iframe>
+                    </div>
+                    <div class="post-stats">❤️ ${p.likes} likes • 🔄 ${p.shares} shares • 💬 ${p.comments} comments</div>
+                    <div class="post-actions">
+                        <button class="post-action-btn" onclick="likePost(${p.id})">❤️ Like</button>
+                        <button class="post-action-btn" onclick="sharePost(${p.id})">🔄 Share</button>
+                        <button class="post-action-btn" onclick="downloadVideo(${p.id})">⬇️ Download</button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    window.likePost = (id) => {
+        const post = posts.find(p => p.id === id);
+        if (post) { post.likes++; renderPosts(currentSearchTerm); showToast(`❤️ Liked "${post.title}"`); }
+    };
+    window.sharePost = (id) => {
+        const post = posts.find(p => p.id === id);
+        if (post) { post.shares++; renderPosts(currentSearchTerm); showToast(`🔄 Shared "${post.title}"`); }
+    };
+    window.downloadVideo = (id) => {
+        const post = posts.find(p => p.id === id);
+        if (post) { showToast(`⬇️ Downloading "${post.title}"... (Demo mode)`); }
+    };
+
+    // Payment system
+    let selectedPayment = null;
+    function openPayment(itemTitle, price) {
+        selectedPayment = { title: itemTitle, price: price };
+        document.getElementById('paymentMovieName').innerHTML = `🎬 ${itemTitle}<br>💰 Price: $${price}`;
+        document.getElementById('paymentModal').style.display = 'flex';
+    }
+    document.getElementById('closeModal').onclick = () => document.getElementById('paymentModal').style.display = 'none';
+    document.getElementById('confirmPaymentBtn').onclick = () => {
+        if (selectedPayment) {
+            showToast(`✅ Payment successful! You can now watch "${selectedPayment.title}"`);
+            document.getElementById('paymentModal').style.display = 'none';
+            selectedPayment = null;
+        }
+    };
+    window.onclick = (e) => { if (e.target === document.getElementById('paymentModal')) document.getElementById('paymentModal').style.display = 'none'; };
+
+    // Channel View Modal
+    const channelModal = document.getElementById('channelModal');
+    const closeChannelModal = document.getElementById('closeChannelModal');
+    function openChannel(channelId, channelName) {
+        const channel = channels.find(c => c.id === channelId);
+        if (!channel) return;
+        document.getElementById('channelModalTitle').innerHTML = `🎥 ${channel.name} • ${channel.videos.length} videos`;
+        const videosList = document.getElementById('channelVideosList');
+        if (channel.videos.length === 0) {
+            videosList.innerHTML = '<p style="color:#9bb5e6;">No videos uploaded yet. Be the first to post!</p>';
+        } else {
+            videosList.innerHTML = channel.videos.map(v => `
+                <div class="channel-video-item">
+                    <h4>${v.title}</h4>
+                    <p style="font-size:0.8rem; color:#7ad0ff;">${v.description}</p>
+                    <iframe width="100%" height="180" src="${v.videoUrl}" frameborder="0" allowfullscreen style="border-radius: 0.5rem; margin: 0.5rem 0;"></iframe>
+                    <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                        <span>❤️ ${v.likes}</span>
+                        <span>🔄 ${v.shares}</span>
+                        <span>💬 ${v.comments}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+        channelModal.style.display = 'flex';
+    }
+    closeChannelModal.onclick = () => channelModal.style.display = 'none';
+    window.onclick = (e) => { if (e.target === channelModal) channelModal.style.display = 'none'; };
+
+    // Auth simulation
+    document.getElementById('authBtn').onclick = () => {
+        if (!loggedIn) {
+            const name = prompt("Enter your username to sign in:");
+            if (name && name.trim()) {
+                const newUserId = channels.length + 1;
+                const newChannelName = `${name.trim()}'s Channel`;
+                currentUser = { id: newUserId, name: name.trim(), channel: newChannelName };
+                loggedIn = true;
+                // Add new channel
+                channels.push({ id: newUserId, name: newChannelName, owner: currentUser.name, subscribers: 0, videos: [] });
+                document.getElementById('authBtn').textContent = `👤 ${currentUser.name}`;
+                document.getElementById('uploadSection').style.display = 'block';
+                renderChannels(currentSearchTerm);
+                showToast(`✨ Welcome ${currentUser.name}! You can now post videos to your channel.`);
+            }
+        } else {
+            loggedIn = false;
+            currentUser = null;
+            document.getElementById('authBtn').textContent = 'Sign In';
+            document.getElementById('uploadSection').style.display = 'none';
+            showToast("Signed out successfully");
+        }
+    };
+
+    // Upload video
+    document.getElementById('uploadBtn').onclick = () => {
+        if (!currentUser) { showToast("Please sign in to upload videos", true); return; }
+        const title = document.getElementById('videoTitle').value.trim();
+        const desc = document.getElementById('videoDesc').value.trim();
+        let url = document.getElementById('videoUrl').value.trim();
+        if (!title || !url) { showToast("Please enter title and video URL", true); return; }
+        let embedUrl = url;
+        if (url.includes('youtube.com/watch')) embedUrl = url.replace('watch?v=', 'embed/');
+        else if (url.includes('youtu.be')) embedUrl = `https://www.youtube.com/embed/${url.split('/').pop()}`;
+        const newPost = {
+            id: posts.length + 1,
+            userId: currentUser.id,
+            userName: currentUser.name,
+            channelName: currentUser.channel,
+            title: title,
+            description: desc || "No description",
+            videoUrl: embedUrl,
+            likes: 0,
+            shares: 0,
+            comments: 0
+        };
+        posts.unshift(newPost);
+        updateChannelVideos();
+        renderPosts(currentSearchTerm);
+        renderChannels(currentSearchTerm);
+        document.getElementById('videoTitle').value = '';
+        document.getElementById('videoDesc').value = '';
+        document.getElementById('videoUrl').value = '';
+        showToast(`✅ "${title}" posted to your channel!`);
+    };
+
+    // Movie/TV click with payment
+    document.addEventListener('click', (e) => {
+        const card = e.target.closest('.movie-card');
+        if (card && card.dataset.title) {
+            const title = card.dataset.title;
+            const price = parseFloat(card.dataset.price);
+            openPayment(title, price);
+        }
+        const channelCard = e.target.closest('.channel-card');
+        if (channelCard && channelCard.dataset.channelId) {
+            const channelId = parseInt(channelCard.dataset.channelId);
+            const channelName = channelCard.dataset.channelName;
+            openChannel(channelId, channelName);
+        }
+    });
+
+    // Live banner payment
+    document.getElementById('watchLiveBtn').onclick = () => openPayment("Cyber Frontier (Live)", 4.99);
+    
+    // Search functionality
+    const searchInput = document.getElementById('searchInput');
+    function performSearch() {
+        currentSearchTerm = searchInput.value.trim().toLowerCase();
+        renderMovies(currentSearchTerm);
+        renderTVShows(currentSearchTerm);
+        renderChannels(currentSearchTerm);
+        renderPosts(currentSearchTerm);
+    }
+    searchInput.addEventListener('input', performSearch);
+    searchInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') performSearch(); });
+
+    // Navigation
+    document.getElementById('logoHome').onclick = () => { window.scrollTo({ top: 0, behavior: 'smooth' }); performSearch(); };
+    document.getElementById('navHome').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.getElementById('navMovies').onclick = () => document.getElementById('moviesSection').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('navTV').onclick = () => document.getElementById('tvSection').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('navChannels').onclick = () => document.getElementById('channelsSection').scrollIntoView({ behavior: 'smooth' });
+
+    // Initial render
+    renderMovies();
+    renderTVShows();
+    renderChannels();
+    renderPosts();
+    showToast("🎬 DTV+ Cinema — Watch, Post, Share! Search for movies, channels, or videos.");
+</script>
+</body>
+</html>

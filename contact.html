@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>DTV+ | Contact Us</title>
+    <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+
+<div class="dtv-bg">
+    <div class="bg-aurora"></div>
+    <canvas id="dtvCanvas"></canvas>
+    <div class="light-trails"></div>
+</div>
+
+<div class="dtv-container">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo" id="logoHome">
+            <span>✦ DTV+ ✦</span>
+        </div>
+        <div class="nav-links">
+            <a id="navHome">Home</a>
+            <a id="navDashboard">Dashboard</a>
+            <a id="navFeatures">Features</a>
+            <a id="navContact" style="color: #00e6c8;">Contact</a>
+            <button class="nav-btn" id="navSignInBtn">Sign In</button>
+            <button class="nav-btn" id="navSignUpBtn">Get Started</button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Get in Touch</h1>
+        <p>We're here to help and answer any questions you might have.</p>
+    </div>
+
+    <!-- Contact Grid -->
+    <div class="contact-grid">
+        <!-- Left: Contact Information -->
+        <div class="info-section">
+            <div class="info-title">
+                <span>📞</span> Connect With Us
+            </div>
+            
+            <div class="info-card">
+                <div class="info-icon">📍</div>
+                <div class="info-content">
+                    <h4>HEADQUARTERS</h4>
+                    <p></p>
+                </div>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-icon">📧</div>
+                <div class="info-content">
+                    <h4>EMAIL US</h4>
+                    <p>dtvp@gmail.org</p>
+                    <p style="font-size: 0.8rem;">support@dtvplus.com</p>
+                </div>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-icon">📞</div>
+                <div class="info-content">
+                    <h4>PHONE</h4>
+                    <p>+1 (800) DTV-PLUS</p>
+                    <p style="font-size: 0.8rem;">Mon-Fri, 9AM-6PM PST</p>
+                </div>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-icon">💬</div>
+                <div class="info-content">
+                    <h4>LIVE CHAT</h4>
+                    <p>Available 24/7 for enterprise clients</p>
+                </div>
+            </div>
+            
+            <div class="social-links">
+                <button class="social-btn" id="twitterBtn">🐦 Twitter</button>
+                <button class="social-btn" id="linkedinBtn">🔗 LinkedIn</button>
+                <button class="social-btn" id="githubBtn">💻 GitHub</button>
+                <button class="social-btn" id="discordBtn">🎮 Discord</button>
+            </div>
+        </div>
+
+        <!-- Right: Contact Form with WIDE INPUTS -->
+        <div class="form-section">
+            <div class="form-title">
+                <span>✉️</span> Send us a Message
+            </div>
+            
+            <div class="name-row">
+                <div class="input-group">
+                    <label class="input-label">FIRST NAME</label>
+                    <input type="text" id="firstName" class="wide-input" placeholder="John">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">LAST NAME</label>
+                    <input type="text" id="lastName" class="wide-input" placeholder="Doe">
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label class="input-label">EMAIL ADDRESS</label>
+                <input type="email" id="contactEmail" class="wide-input" placeholder="hello@dtvplus.com">
+            </div>
+            
+            <div class="input-group">
+                <label class="input-label">SUBJECT</label>
+                <input type="text" id="subject" class="wide-input" placeholder="General Inquiry / Support / Partnership">
+            </div>
+            
+            <div class="input-group">
+                <label class="input-label">MESSAGE</label>
+                <textarea id="message" class="wide-input" placeholder="Tell us how we can help you..."></textarea>
+            </div>
+            
+            <div class="button-group">
+                <button class="dtv-btn btn-primary" id="sendMessageBtn">⟡ SEND MESSAGE →</button>
+                <button class="dtv-btn btn-secondary" id="clearFormBtn">⟳ CLEAR</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Map Section (Demo) -->
+    <div class="map-section">
+        <div class="map-title">📍 Our Global Presence</div>
+        <div class="map-placeholder">
+            🌍 DTV+ operates worldwide with offices in North America, Europe, and Asia-Pacific
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 DTV+ — Next Generation Digital Ecosystem. All rights reserved.</p>
+        <p style="margin-top: 0.5rem;">We respond within 24 hours • Enterprise support available</p>
+    </footer>
+</div>
+
+<div id="statusToast" class="status-toast">✨ DTV+ Contact Center</div>
+
+<script src="contact.js"></script>
+</body>
+</html>

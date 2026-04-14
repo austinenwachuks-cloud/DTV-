@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>DTV+ | Password Recovery</title>
+    <link rel="stylesheet" href="precovery.css">
+</head>
+<body>
+
+<div class="dtv-bg">
+    <div class="bg-aurora"></div>
+    <canvas id="dtvCanvas"></canvas>
+    <div class="light-trails"></div>
+</div>
+
+<main class="dtv-card">
+    <div class="dtv-header">
+        <div class="logo-badge">
+            <span>✦ DTV+ ✦</span>
+        </div>
+        <h1>Recover Account</h1>
+        <p>Secure password reset • Identity verification</p>
+    </div>
+
+    <!-- STEP 1: EMAIL INPUT (Always visible initially) -->
+    <div id="stepEmailContainer">
+        <div class="input-group">
+            <label class="input-label">REGISTERED EMAIL</label>
+            <input type="email" id="recoveryEmail" class="wide-input" placeholder="hello@dtvplus.com" autocomplete="email">
+        </div>
+    </div>
+
+    <!-- STEP 2: OTP VERIFICATION SECTION (Hidden initially) -->
+    <div id="otpSection" class="otp-section hidden">
+        <div class="input-group">
+            <label class="input-label">VERIFICATION CODE</label>
+            <div class="otp-row">
+                <input type="text" id="otpCode" class="wide-input" placeholder="6-digit code" maxlength="6" autocomplete="off">
+                <button id="resendOtpBtn" class="small-btn">⟳ Resend</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- STEP 3: NEW PASSWORD SECTION (Hidden initially) -->
+    <div id="newPasswordSection" class="new-password-section hidden">
+        <div class="input-group">
+            <label class="input-label">NEW PASSWORD</label>
+            <input type="password" id="newPassword" class="wide-input" placeholder="Create a strong password" autocomplete="new-password">
+        </div>
+        <div class="input-group">
+            <label class="input-label">CONFIRM PASSWORD</label>
+            <input type="password" id="confirmNewPassword" class="wide-input" placeholder="Confirm your new password" autocomplete="off">
+        </div>
+    </div>
+
+    <!-- ANIMATED BUTTONS SECTION (Dynamic based on step) -->
+    <div class="action-buttons" id="buttonContainer">
+        <button class="dtv-btn btn-primary" id="sendOtpBtn">⟡ SEND VERIFICATION CODE → ⟡</button>
+        <button class="dtv-btn btn-secondary" id="resetFieldsBtn">⟳ CLEAR FIELDS</button>
+        <a href="index.html"><button class="dtv-btn btn-back" id="backToSigninBtn">← BACK TO SIGN IN</button></a>
+    </div>
+
+    <div class="form-extras">
+        <a id="needHelpLink">🔐 Need help? Contact Support</a>
+    </div>
+
+    <div id="dtvStatusMsg" class="status-area">
+        ⚡ DTV+ Security • Enter your email to begin recovery
+    </div>
+</main>
+<script src="precovery.js"></script>
+</body>
+</html>
